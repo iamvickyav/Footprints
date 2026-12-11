@@ -8,18 +8,21 @@
   <title>Footprints — Every place has a story</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Footprints home"><span class="brand-mark">f.</span><span><strong>Footprints</strong><small>Every place has a story.</small></span></a>
-    <div class="topbar-actions"><span class="app-version" id="appVersion" title="Application version">v1.0.1</span><button class="icon-button" id="installBtn" hidden aria-label="Install app" title="Install app">↓</button></div>
+    <div class="topbar-actions"><span class="app-version" id="appVersion" title="Application version">v1.1.1</span><button class="icon-button" id="installBtn" hidden aria-label="Install app" title="Install app">↓</button></div>
   </header>
 
   <main id="app" class="app-shell">
     <section class="hero">
       <div><p class="eyebrow" id="todayLabel">YOUR PERSONAL PLACE JOURNAL</p><h1>Keep a record<br>of <em>everywhere.</em></h1><p class="hero-copy">The places you've been, the cities you've explored, and the journeys in between.</p></div>
-      <button class="primary-button" id="quickAddBtn">＋ Add a visit</button>
+      <button type="button" class="primary-button" id="quickAddBtn">＋ Add a visit</button>
     </section>
 
     <section class="stats-grid" aria-label="Your footprint summary">
@@ -41,7 +44,7 @@
 
   <dialog id="placeDialog" class="modal">
     <form id="placeForm" novalidate>
-      <div class="modal-head"><div><p class="eyebrow">SAVE A MEMORY</p><h2 id="placeDialogTitle">Add a visit</h2></div><button type="button" class="icon-button close-dialog" type="button" aria-label="Close">×</button></div>
+      <div class="modal-head"><div><p class="eyebrow">SAVE A MEMORY</p><h2 id="placeDialogTitle">Add a visit</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
       <input type="hidden" id="locationId">
       <div class="field"><label for="placeName">Place name <b>*</b></label><input id="placeName" required maxlength="120" placeholder="e.g. Lalbagh Botanical Garden"></div>
       <div class="form-row">
