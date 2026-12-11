@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173c35">
+  <meta name="description" content="A personal journal of places visited, cities explored and journeys taken.">
+  <title>Footprints — Every place has a story</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Footprints home"><span class="brand-mark">f.</span><span><strong>Footprints</strong><small>Every place has a story.</small></span></a>
+    <button class="icon-button" id="installBtn" hidden aria-label="Install app" title="Install app">↓</button>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section class="hero">
+      <div><p class="eyebrow" id="todayLabel">YOUR PERSONAL PLACE JOURNAL</p><h1>Keep a record<br>of <em>everywhere.</em></h1><p class="hero-copy">The places you've been, the cities you've explored, and the journeys in between.</p></div>
+      <button class="primary-button" id="quickAddBtn">＋ Add a visit</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Your footprint summary">
+      <article class="stat-card"><span class="stat-icon">⌖</span><strong id="statPlaces">0</strong><span>Places discovered</span></article>
+      <article class="stat-card"><span class="stat-icon">↗</span><strong id="statVisits">0</strong><span>Total visits</span></article>
+      <article class="stat-card"><span class="stat-icon">⌁</span><strong id="statTrips">0</strong><span>Journeys</span></article>
+    </section>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-view="home">Overview</button>
+      <button class="tab" data-view="places">Places</button>
+      <button class="tab" data-view="trips">Trips</button>
+      <button class="tab" data-view="map">Map</button>
+      <button class="tab" data-view="insights">Insights</button>
+      <button class="tab" data-view="backup">Backup</button>
+    </nav>
+
+    <section id="view" aria-live="polite"></section>
+    <footer><span>Footprints</span><span>Your memories stay on this device.</span></footer>
+  </main>
+
+  <dialog id="placeDialog" class="modal">
+    <form id="placeForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">SAVE A MEMORY</p><h2 id="placeDialogTitle">Add a visit</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="locationId">
+      <div class="field"><label for="placeName">Place name <b>*</b></label><input id="placeName" required maxlength="120" placeholder="e.g. Lalbagh Botanical Garden"></div>
+      <div class="form-row">
+        <div class="field"><label for="visitDate">Visit date <b>*</b></label><input id="visitDate" type="date" required></div>
+        <div class="field"><label for="placeType">Type</label><select id="placeType"></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="city">City</label><input id="city" maxlength="80" placeholder="Bengaluru"></div>
+        <div class="field"><label for="country">Country</label><input id="country" maxlength="80" value="India"></div>
+      </div>
+      <div class="field"><label for="tripSelect">Part of a trip?</label><select id="tripSelect"><option value="">Standalone visit</option></select></div>
+      <details class="optional-fields"><summary>More details</summary>
+        <div class="field"><label for="mapsUrl">Google Maps link</label><input id="mapsUrl" type="url" placeholder="https://maps.google.com/..."></div>
+        <div class="form-row">
+          <div class="field"><label for="latitude">Latitude</label><input id="latitude" inputmode="decimal" placeholder="12.9716"></div>
+          <div class="field"><label for="longitude">Longitude</label><input id="longitude" inputmode="decimal" placeholder="77.5946"></div>
+        </div>
+        <div class="field"><label for="placeNotes">Notes</label><textarea id="placeNotes" rows="3" placeholder="What would you like to remember?"></textarea></div>
+      </details>
+      <p class="form-error" id="placeError" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="secondary-button close-dialog">Cancel</button><button class="primary-button" type="submit">Save visit</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="tripDialog" class="modal">
+    <form id="tripForm" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">A JOURNEY TO REMEMBER</p><h2 id="tripDialogTitle">New trip</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="tripId">
+      <div class="field"><label for="tripName">Trip name <b>*</b></label><input id="tripName" required maxlength="120" placeholder="e.g. Kerala getaway"></div>
+      <div class="form-row"><div class="field"><label for="tripStart">Start date</label><input id="tripStart" type="date"></div><div class="field"><label for="tripEnd">End date</label><input id="tripEnd" type="date"></div></div>
+      <div class="field"><label for="tripNotes">Notes</label><textarea id="tripNotes" rows="3" placeholder="A little about this journey..."></textarea></div>
+      <p class="form-error" id="tripError" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="secondary-button close-dialog">Cancel</button><button class="primary-button" type="submit">Save trip</button></div>
+    </form>
+  </dialog>
+  <script src="./app.js" defer></script>
+</body>
+</html>
