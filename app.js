@@ -1,4 +1,4 @@
-const APP_VERSION="1.1.1";
+const APP_VERSION="1.1.2";
 const DB_NAME="footprints-db", DB_VERSION=1, STORE_LOCATIONS="locations", STORE_VISITS="visits", STORE_TRIPS="trips";
 const TYPES=["City","Tourist Attraction","Restaurant","Cafe","Hotel / Stay","Shopping","Temple / Religious","Park / Nature","Museum / Historical","Entertainment","Salon / Personal Care","Office / Workplace","Other"];
 let db, locations=[], visits=[], trips=[], currentView="home", deferredInstallPrompt=null;
