@@ -29,12 +29,10 @@
     </section>
 
     <nav class="tabs" aria-label="Main navigation">
-      <button class="tab active" data-view="home">Overview</button>
-      <button class="tab" data-view="places">Places</button>
-      <button class="tab" data-view="trips">Trips</button>
-      <button class="tab" data-view="map">Map</button>
-      <button class="tab" data-view="insights">Insights</button>
-      <button class="tab" data-view="backup">Backup</button>
+      <button class="tab active" data-view="home" type="button">Overview</button>
+      <button class="tab" data-view="places" type="button">Places</button>
+      <button class="tab" data-view="trips" type="button">Trips</button>
+      <button class="tab" data-view="more" type="button">More</button>
     </nav>
 
     <section id="view" aria-live="polite"></section>
@@ -42,8 +40,8 @@
   </main>
 
   <dialog id="placeDialog" class="modal">
-    <form id="placeForm" method="dialog">
-      <div class="modal-head"><div><p class="eyebrow">SAVE A MEMORY</p><h2 id="placeDialogTitle">Add a visit</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+    <form id="placeForm" novalidate>
+      <div class="modal-head"><div><p class="eyebrow">SAVE A MEMORY</p><h2 id="placeDialogTitle">Add a visit</h2></div><button type="button" class="icon-button close-dialog" type="button" aria-label="Close">×</button></div>
       <input type="hidden" id="locationId">
       <div class="field"><label for="placeName">Place name <b>*</b></label><input id="placeName" required maxlength="120" placeholder="e.g. Lalbagh Botanical Garden"></div>
       <div class="form-row">
@@ -64,12 +62,12 @@
         <div class="field"><label for="placeNotes">Notes</label><textarea id="placeNotes" rows="3" placeholder="What would you like to remember?"></textarea></div>
       </details>
       <p class="form-error" id="placeError" role="alert"></p>
-      <div class="modal-actions"><button type="button" class="secondary-button close-dialog">Cancel</button><button class="primary-button" type="submit">Save visit</button></div>
+      <div class="modal-actions"><button type="button" class="secondary-button close-dialog" type="button">Cancel</button><button class="primary-button" type="submit">Save visit</button></div>
     </form>
   </dialog>
 
   <dialog id="tripDialog" class="modal">
-    <form id="tripForm" method="dialog">
+    <form id="tripForm" novalidate>
       <div class="modal-head"><div><p class="eyebrow">A JOURNEY TO REMEMBER</p><h2 id="tripDialogTitle">New trip</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
       <input type="hidden" id="tripId">
       <div class="field"><label for="tripName">Trip name <b>*</b></label><input id="tripName" required maxlength="120" placeholder="e.g. Kerala getaway"></div>
