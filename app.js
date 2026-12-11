@@ -1,8 +1,9 @@
+const APP_VERSION="1.0.1";
 const DB_NAME="footprints-db", DB_VERSION=1, STORE_LOCATIONS="locations", STORE_VISITS="visits", STORE_TRIPS="trips";
 const TYPES=["City","Tourist Attraction","Restaurant","Cafe","Hotel / Stay","Shopping","Temple / Religious","Park / Nature","Museum / Historical","Entertainment","Salon / Personal Care","Office / Workplace","Other"];
 let db, locations=[], visits=[], trips=[], currentView="home", deferredInstallPrompt=null;
 const $=id=>document.getElementById(id);
-const today=()=>new Date().toLocaleDateString("en-CA");
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);};
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDate=value=>value?new Date(value+"T00:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"Date not set";
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;d.createObjectStore(STORE_LOCATIONS,{keyPath:"id"});d.createObjectStore(STORE_VISITS,{keyPath:"id"});d.createObjectStore(STORE_TRIPS,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
@@ -45,4 +46,5 @@ $("quickAddBtn").addEventListener("click",openPlaceDialog);
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;$("installBtn").hidden=false;});
 $("installBtn").addEventListener("click",async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$("installBtn").hidden=true;});
 $("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+$("appVersion").textContent=`v${APP_VERSION}`;
 (async()=>{try{db=await openDB();await refresh();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});}catch(e){$("view").innerHTML=empty("Storage unavailable","Footprints could not open local storage in this browser. Try a current browser over HTTPS.");console.error(e);}})();
