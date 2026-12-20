@@ -16,18 +16,18 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="Footprints home"><span class="brand-mark">f.</span><span><strong>Footprints</strong><small>Every place has a story.</small></span></a>
-    <div class="topbar-actions"><span class="app-version" id="appVersion" title="Application version">v1.1.6</span><button class="icon-button" id="installBtn" hidden aria-label="Install app" title="Install app">↓</button></div>
+    <div class="topbar-actions"><span class="app-version" id="appVersion" title="Application version">v1.1.7</span><button class="icon-button" id="installBtn" hidden aria-label="Install app" title="Install app">↓</button></div>
   </header>
 
   <main id="app" class="app-shell">
     <section class="hero">
       <div><p class="eyebrow" id="todayLabel">YOUR PERSONAL PLACE JOURNAL</p><h1>Keep a record<br>of <em>everywhere.</em></h1><p class="hero-copy">The places you've been, the cities you've explored, and the journeys in between.</p></div>
-      <button type="button" class="primary-button" id="quickAddBtn">＋ Add a visit</button>
+      <button type="button" class="primary-button" id="quickAddBtn">＋ Add a place</button>
     </section>
 
     <section class="stats-grid" aria-label="Your footprint summary">
       <article class="stat-card"><span class="stat-icon">⌖</span><strong id="statPlaces">0</strong><span>Places discovered</span></article>
-      <article class="stat-card"><span class="stat-icon">↗</span><strong id="statVisits">0</strong><span>Total visits</span></article>
+      <article class="stat-card"><span class="stat-icon">↗</span><strong id="statVisits">0</strong><span>Place entries</span></article>
       <article class="stat-card"><span class="stat-icon">⌁</span><strong id="statTrips">0</strong><span>Journeys</span></article>
     </section>
 
@@ -44,19 +44,19 @@
 
   <dialog id="placeDialog" class="modal">
     <form id="placeForm" novalidate>
-      <div class="modal-head"><div><p class="eyebrow">SAVE A MEMORY</p><h2 id="placeDialogTitle">Add a visit</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
+      <div class="modal-head"><div><p class="eyebrow">SAVE A MEMORY</p><h2 id="placeDialogTitle">Add a place</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close">×</button></div>
       <input type="hidden" id="locationId">
       <div class="field"><label for="placeName">Place name <b>*</b></label><input id="placeName" required maxlength="120" placeholder="e.g. Lalbagh Botanical Garden"></div>
       <div class="form-row">
-        <div class="field"><label for="visitDate">Visit date <b>*</b></label><input id="visitDate" type="date" required></div>
+        <div class="field"><label for="visitDate">Date <b>*</b></label><input id="visitDate" type="date" required></div>
         <div class="field"><label for="placeType">Type</label><select id="placeType"></select></div>
       </div>
       <div class="form-row">
         <div class="field"><label for="city">City</label><input id="city" maxlength="80" placeholder="Bengaluru"></div>
         <div class="field"><label for="country">Country</label><input id="country" maxlength="80" value="India"></div>
       </div>
-      <div class="field"><label for="tripSelect">Part of a trip? (optional)</label><select id="tripSelect"><option value="">No trip</option></select></div>
-      <section class="people-section"><div class="people-heading"><div><label>Who was with you? <b>*</b></label><p class="muted small">Add one or more people. You can reuse people from earlier visits.</p></div><button type="button" class="secondary-button add-person-button" id="addPersonBtn">＋ Add person</button></div><div id="visitPeople" class="visit-people"></div></section>
+      <div class="field"><label for="tripSelect">Add to trip (optional)</label><select id="tripSelect"><option value="">No trip</option></select></div>
+      <section class="people-section"><div class="people-heading"><div><label>Who was with you? <b>*</b></label><p class="muted small">Add one or more people. You can reuse people from earlier places.</p></div><button type="button" class="secondary-button add-person-button" id="addPersonBtn">＋ Add person</button></div><div id="visitPeople" class="visit-people"></div></section>
       <div class="form-row">
         <div class="field"><label for="latitude">Latitude</label><input id="latitude" inputmode="decimal" placeholder="12.9716"></div>
         <div class="field"><label for="longitude">Longitude</label><input id="longitude" inputmode="decimal" placeholder="77.5946"></div>
@@ -66,7 +66,7 @@
         <div class="field"><label for="placeNotes">Notes</label><textarea id="placeNotes" rows="3" placeholder="What would you like to remember?"></textarea></div>
       </details>
       <p class="form-error" id="placeError" role="alert"></p>
-      <div class="modal-actions"><button type="button" class="secondary-button close-dialog" type="button">Cancel</button><button class="primary-button" type="submit">Save visit</button></div>
+      <div class="modal-actions"><button type="button" class="secondary-button close-dialog" type="button">Cancel</button><button class="primary-button" type="submit">Save place</button></div>
     </form>
   </dialog>
 
