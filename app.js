@@ -1,4 +1,4 @@
-const APP_VERSION="1.1.3";
+const APP_VERSION="1.1.4";
 const DB_NAME="footprints-db", DB_VERSION=1, STORE_LOCATIONS="locations", STORE_VISITS="visits", STORE_TRIPS="trips";
 const TYPES=["City","Tourist Attraction","Restaurant","Cafe","Hotel / Stay","Shopping","Temple / Religious","Park / Nature","Museum / Historical","Entertainment","Salon / Personal Care","Office / Workplace","Other"];
 let db, locations=[], visits=[], trips=[], currentView="home", deferredInstallPrompt=null;
@@ -33,6 +33,28 @@ function wireCards(root){root.querySelectorAll("[data-edit-visit]").forEach(b=>b
 function navigate(view){currentView=view;render();window.scrollTo({top:0,behavior:"smooth"});}
 function populateSelects(){ $("placeType").innerHTML='<option value="">Choose a type</option>'+TYPES.map(t=>`<option>${esc(t)}</option>`).join("");$("tripSelect").innerHTML='<option value="">Standalone visit</option>'+trips.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("");}
 
+async function handleIncomingShare(){
+  const params=new URLSearchParams(window.location.search);
+  const sharedTitle=(params.get("title")||"").trim();
+  const sharedText=(params.get("text")||"").trim();
+  const sharedUrl=(params.get("url")||"").trim();
+  if(!sharedTitle&&!sharedText&&!sharedUrl)return;
+  const combined=[sharedUrl,sharedText].filter(Boolean).join(" ");
+  const match=combined.match(/https?:\/\/[^\s<>"']+/i);
+  let mapsLink=sharedUrl||match?.[0]||"";
+  mapsLink=mapsLink.replace(/[),.]+$/,"");
+  const title=sharedTitle||(sharedText?sharedText.replace(/https?:\/\/[^\s<>"']+/ig,"").trim():"");
+  history.replaceState(null,"",window.location.pathname+window.location.hash);
+  openPlaceDialog();
+  if(title) $("placeName").value=title;
+  if(mapsLink) {
+    $("mapsUrl").value=mapsLink;
+    $("mapsResolveStatus").textContent="Google Maps link received. Looking up place details…";
+    await resolveMapsLink();
+  } else {
+    $("mapsResolveStatus").textContent="Shared content received. Add or confirm the place name.";
+  }
+}
 async function resolveMapsLink(){const input=$("mapsUrl").value.trim(),button=$("resolveMapsBtn"),status=$("mapsResolveStatus");if(!input){status.textContent="Paste a Google Maps link first.";return;}button.disabled=true;button.textContent="Resolving…";status.textContent="Getting place details…";try{const endpoint="https://mapu.retiolus.net/unshortener?link="+encodeURIComponent(input);const response=await fetch(endpoint);const data=await response.json();if(!response.ok||data.error)throw new Error(data.error||"Could not resolve this link.");if(Number.isFinite(Number(data.lat))&&Number.isFinite(Number(data.long))){$("latitude").value=data.lat;$("longitude").value=data.long;}if(data.name&&!$("placeName").value.trim())$("placeName").value=data.name;status.textContent=data.name?("Resolved: "+data.name+(data.lat&&data.long?" · Coordinates filled":"")):(data.lat&&data.long?"Coordinates filled.":"Link resolved, but no coordinates returned.");}catch(error){status.textContent=error.message||"Unable to resolve link. Check your connection and try again."; }finally{button.disabled=false;button.textContent="↗ Get place details from link";}}
 $("resolveMapsBtn").addEventListener("click",resolveMapsLink);
 function openPlaceDialog(visitId=null){try{populateSelects();$("placeForm").reset();$("locationId").value="";$("visitDate").value=today();$("country").value="India";$("placeError").textContent="";$("placeDialogTitle").textContent=visitId?"Edit visit":"Add a visit";if(visitId){const v=visits.find(x=>x.id===visitId),p=locations.find(x=>x.id===v.locationId);if(!v||!p)return;$("locationId").value=v.id;$("placeName").value=p.name;$("visitDate").value=v.date;$("placeType").value=p.type||"";$("city").value=p.city||"";$("country").value=p.country||"";$("tripSelect").value=v.tripId||"";$("mapsUrl").value=p.mapsUrl||"";$("latitude").value=p.lat??"";$("longitude").value=p.lng??"";$("placeNotes").value=v.notes||"";} $("placeDialog").showModal();}catch(error){console.error("Could not open Add a visit dialog:",error);const dialog=$("placeDialog");if(dialog&&!dialog.open){dialog.setAttribute("open","");dialog.scrollTop=0;}else if(!dialog){alert("The visit form could not be found. Please refresh Footprints.");}}}
@@ -51,4 +73,4 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredIns
 $("installBtn").addEventListener("click",async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$("installBtn").hidden=true;});
 $("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
 $("appVersion").textContent=`v${APP_VERSION}`;
-(async()=>{try{db=await openDB();await refresh();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});}catch(e){$("view").innerHTML=empty("Storage unavailable","Footprints could not open local storage in this browser. Try a current browser over HTTPS.");console.error(e);}})();
+(async()=>{try{db=await openDB();await refresh();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});await handleIncomingShare();}catch(e){$("view").innerHTML=empty("Storage unavailable","Footprints could not open local storage in this browser. Try a current browser over HTTPS.");console.error(e);}})();
