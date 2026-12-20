@@ -1,4 +1,4 @@
-const APP_VERSION="1.1.9";
+const APP_VERSION="1.2.0";
 const DB_NAME="footprints-db", DB_VERSION=2, STORE_LOCATIONS="locations", STORE_VISITS="visits", STORE_TRIPS="trips", STORE_PERSONS="persons";
 const TYPES=["City","Tourist Attraction","Restaurant","Cafe","Hotel / Stay","Shopping","Temple / Religious","Park / Nature","Museum / Historical","Entertainment","Salon / Personal Care","Office / Workplace","Other"];
 let db, locations=[], visits=[], trips=[], persons=[], currentView="home", selectedTripId="", deferredInstallPrompt=null;
@@ -93,4 +93,14 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredIns
 $("installBtn").addEventListener("click",async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$("installBtn").hidden=true;});
 $("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
 $("appVersion").textContent=`v${APP_VERSION}`;
-(async()=>{try{db=await openDB();await refresh();if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});await handleIncomingShare();}catch(e){$("view").innerHTML=empty("Storage unavailable","Footprints could not open local storage in this browser. Try a current browser over HTTPS.");console.error(e);}})();
+(async()=>{try{db=await openDB();await refresh();if("serviceWorker" in navigator){
+  const hadController=!!navigator.serviceWorker.controller;
+  if(hadController){
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(!window.__footprintsReloading){window.__footprintsReloading=true;window.location.reload();}
+    });
+  }
+  navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"})
+    .then(registration=>registration.update())
+    .catch(error=>console.warn("Service worker update check failed:",error));
+}await handleIncomingShare();}catch(e){$("view").innerHTML=empty("Storage unavailable","Footprints could not open local storage in this browser. Try a current browser over HTTPS.");console.error(e);}})();
